@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lia — English Coach</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">L</div>
+  <div>
+    <h1>Lia</h1>
+    <span>English Coach — Bilingual level</span>
+  </div>
+  <div class="timer-display" id="timer-display" style="display:none">15:00</div>
+  <div id="cost-indicator" style="display:none; margin-left:12px; font-size:12px; color:var(--muted); text-align:right; line-height:1.4;">
+    <div id="cost-tokens">0 tokens</div>
+    <div id="cost-usd" style="color:var(--accent2); font-weight:600;">~$0.0000</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ SETUP ══ -->
+  <div class="screen active" id="screen-setup">
+    <div class="card">
+      <h2>Bienvenue ! Configure ta session</h2>
+      <p>Lia va converser avec toi en anglais pendant ~15 minutes, puis analyser tes erreurs et créer un quiz personnalisé.<br>La reconnaissance vocale fonctionne mieux sur <strong>Chrome ou Edge</strong>.</p>
+
+      <div class="field">
+        <label>Fournisseur d'IA</label>
+        <div class="provider-grid">
+          <div class="provider-btn" data-provider="anthropic">Anthropic<br>Claude</div>
+          <div class="provider-btn" data-provider="openai">OpenAI<br>GPT</div>
+          <div class="provider-btn" data-provider="gemini">Google<br>Gemini</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ta clé API</label>
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off" />
+        <div class="hint">Ta clé reste uniquement dans ton navigateur (localStorage) et n'est envoyée qu'au fournisseur choisi. Elle ne transite jamais par un serveur tiers.</div>
+      </div>
+
+      <div class="field">
+        <label>Durée de la conversation</label>
+        <select id="duration-select">
+          <option value="900">15 minutes (recommandé)</option>
+          <option value="600">10 minutes</option>
+          <option value="1200">20 minutes</option>
+          <option value="300">5 minutes (test)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Sujet de départ (optionnel)</label>
+        <input type="text" id="topic-input" placeholder="ex: travel, technology, French culture…" />
+        <div class="hint">Laisse vide et Lia choisira un sujet elle-même.</div>
+      </div>
+
+      <details class="advanced">
+        <summary>Options avancées (modèles)</summary>
+        <div class="field">
+          <label>Modèle conversation (rapide)</label>
+          <input type="text" id="model-fast-input" placeholder="" />
+        </div>
+        <div class="field">
+          <label>Modèle analyse (fin de session)</label>
+          <input type="text" id="model-big-input" placeholder="" />
+        </div>
+      </details>
+
+      <div class="error-msg" id="setup-error"></div>
+
+      <button class="btn btn-primary" id="start-btn">
+        🎙️ Commencer la conversation
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ CONVERSATION ══ -->
+  <div class="screen" id="screen-conv">
+    <div id="chat-container"></div>
+
+    <div id="transcript-live"></div>
+
+    <div class="voice-controls">
+      <button id="mic-btn" disabled>🎙️</button>
+      <div>
+        <div class="status-text" id="status-text"><strong>Initialisation…</strong></div>
+      </div>
+    </div>
+
+    <div class="conv-actions">
+      <button class="btn btn-danger" id="end-btn">
+        ⏹ Terminer & analyser
+      </button>
+      <button class="btn btn-secondary" id="mute-btn">
+        🔊 Couper Lia
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ LOADING ANALYSIS ══ -->
+  <div class="screen" id="screen-loading">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <h2>Lia analyse ta session…</h2>
+      <p>Elle passe en revue tes erreurs et prépare ton quiz personnalisé.</p>
+    </div>
+  </div>
+
+  <!-- ══ RESULTS ══ -->
+  <div class="screen" id="screen-results">
+    <div id="results-content"></div>
+    <button class="btn btn-primary" id="reload-btn" style="margin-top:16px">
+      🔄 Nouvelle session
+    </button>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
